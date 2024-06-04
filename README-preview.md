@@ -10,7 +10,7 @@ For more detailed information, including documentation, setup instructions and u
 
 <center>
 <img src="https://lh3.googleusercontent.com/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM" alt="Our prototype drone" width="500"/>
-<center/>
+</center>
 
 ## General information
 
