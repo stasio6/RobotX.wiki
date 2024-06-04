@@ -6,6 +6,15 @@ Inspired by this, and alongside the Triton AI lab at UCSD, we were driven to dev
 More specifically, the primary goal of our team for the Spring quarter was to build a prototype UAV that can survey a delimited area (either autonomously or controlled by a pilot), detect the target objects, perform sensor fusion and combine the readings to detect the precise positions of the targets. To achieve this, we assembled a prototype drone using off-the-shelf components, integrated it with a companion computer, implemented our algorithms on this unit and combined all the modules together to achieve good results. Throughout the quarter, we successfully deployed a working prototype, and tested our algorithms (finding some weaknesses which we were able to improve), ending up with a solid solution that can be adapted by the TritonAI team for their competition drone.
 
 ## General approach
+Our approach is based on the following steps:
+1. Capturing images from the camera mounted to the drone
+2. Capturing the drone precise pose using an external GPS and a built-in IMU
+3. Detecting targets in the camera image using computer vision algorithms
+4. Calculate the targets’ real-world positions using previously obtained reading and single-view geometry algorithms
+5. Aggregate results, removing the outliers and averaging out any measurement errors
+6. The precise estimates we obtained are reported back to the base.
+More details can be found in the [Approach](https://github.com/stasio6/RobotX/wiki/Approach) section.
+
 
 ## Technology stack
 ## Results
