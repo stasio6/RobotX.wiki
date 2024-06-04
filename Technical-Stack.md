@@ -28,6 +28,8 @@ The hardware assembly is mainly based on the following diagram
 
 <img src="https://docs.px4.io/main/assets/pixhawk_infographic2.B07zgBM6.jpg" alt="Pixhawk wiring diagram" width="700"/>
 
+The connection between the Pixhawk and the Jetson Nano is done over a UART connection, which is described in detail [here](https://www.hackster.io/Matchstic/connecting-pixhawk-to-raspberry-pi-and-nvidia-jetson-b263a7).
+
 # Software
 
 ## Low-level controller
@@ -37,6 +39,9 @@ We use the [__Pixhawk 2.4.8__](https://ardupilot.org/copter/docs/common-pixhawk-
 ## High-level controller
 Our companion computer runs the compute-intensive parts of our pipeline, in particular the object detection and localization algorithms as well as connection to the local network for result reporting and debugging. We decided to go with the [__Jetson Nano Developer Kit__](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) for this purpose, as it has support for hardware-accelerated image processing jobs thanks to it's CUDA cores, while still being power efficient enough to run off our Lipo battery. Unfortunately, at the time of writing the Nano has been deprecated by NVIDIA, so the latest version of Linux that we were able to run is 18.04.
 
+We write our pipeline mainly using Python3.8, and mainly modules such as OpenCV and Pymavlink. The bindings of both of these libraries in the Python programming language turned out to be incredibly useful and surprisingly performant in real world situations.
+We also use Tmux in order to run the Python pipelin without the risk of it crashing after and interrupted connection, and to implement different logics for starting the localization pipeline on boot of the Jetson.
+
 ## Ground-control station
 The ground control station provides a number of abstraction and high level options to manipulate the UAV from a laptop, phone or tablet.
 Our main tool for GCS has been [QGroundControl](http://qgroundcontrol.com/), which provides a very intuititve interface and a lot of functionality in a convenient manner. 
@@ -45,6 +50,10 @@ We also used it's flashing capabilities to update the version of our Pixhawk.
 Another option that we tried is [MAVProxy](https://ardupilot.org/mavproxy/docs/getting_started/index.html). 
 This CLI-based alternative is also quite powerful, but has a steeper learning curve.
 However, being terminal-first makes it an ideal tool when running on a headless system, as is the case of our Jetson when mounted on the drone.
+
+## Sensors
+The main sensors we use for our pipeline are the Arducam, and the GPS and IMU reading that are relayed to the companion computer from the pixhawk. Luckilly, the Pixhawk already filters and aggregates the raw readings from this sensors for use in int internal control routines.
+This means that we can basically take the readings and using them directly in our code.
 
 ## Communication
 The three main compute systems communicate with one another using the [MAVLink](https://mavlink.io/) protocol, which has become the de-facto standard for communication with UAVs and other autonomous robotics systems.
