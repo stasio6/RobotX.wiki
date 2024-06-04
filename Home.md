@@ -42,7 +42,7 @@ The firmware/software stack runs using the following frameworks:
 
 ### Time efficiency
 
-By preprocessing repeated algorithms and optimizing our image processing, we managed to achieve the performance of processing two images per second. This means that we can obtain 120 samples per minute, which provides enough data to complete the task with the desired precision.
+By preprocessing repeated algorithms and optimizing our image processing, we managed to achieve the performance of processing one image per two seconds. This means that we can obtain 30 samples per minute, which, when flying the drone for few minutes, provides enough data to complete the task with the desired precision.
 
 ### Detection success rate
 
