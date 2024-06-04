@@ -1,6 +1,6 @@
 ## Code Documentation
 
-For the purposes of this documentation, `/camera/` will be considered the root of the project. 
+Since the main focus of our project was image processing, `/camera/` is considered the root of this project. 
 
 If you're unsure of what you're doing, we highly recommend you only interact with the contents of module `/camera/capture_pipeline.py`. It has everything necessary to perform E2E capture to reporting.
 
