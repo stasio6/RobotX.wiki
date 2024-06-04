@@ -31,9 +31,9 @@ For feature matching, we use KNN, making sure that the best match is significant
 
 Once the features were extracted and the objects were detected, the target detector would return the image coordinates of the detected targets' corners. 
 
-TODO: Refining the corners
+These results are still noisy, so the next step would be to detect potential target outlines in the image, by finding the contours in the image and limiting them to realistically sized quadrilaterals. We would then match every detected target to the closest polygon in the image, fixing any inaccuracies in the corner localization. Then, we would detect corners with a subpixel accuracy to even more enhance our precision.
 
-This data is then sent to the localization pipeline.
+This data, having a near-perfect precision, is then sent to the localization pipeline.
 
 ### 3. Target Localisation
 
