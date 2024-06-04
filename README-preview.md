@@ -17,6 +17,6 @@ We developed this project under the supervision and mentoring of [**TritonAI**](
 
 Our project was aiming to solve one of the tasks of the [RobotX](https://robotx.org/) competition. Our focus was on localizing target objects in the real-world environment. Our solution involved building a prototype drone, which would fly around, take images of the area below it, detect the target objects and localize them.
 
-To learn more about the project and see our drone in action, visit our [project website](https://eanayag.com/uav-search/).
+To learn more about the project and see our drone in action, check out our [project website](https://eanayag.com/uav-search/).
 
-For more detailed information, including documentation, setup instructions and usage guidelines, please visit our [project wiki](https://github.com/your-repo/wiki).
+For more detailed information, including documentation, setup instructions and usage guidelines, visit our [project wiki](https://github.com/your-repo/wiki).
