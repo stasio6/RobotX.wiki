@@ -2,16 +2,16 @@
 
 ## General information
 
-This project was created for the purpose of [CSE237D -- Embedded Systems Project](website), taught by [prof. Ryan Kastner](website).
+This project was created for [CSE237D -- Embedded Systems Project](https://kastner.ucsd.edu/ryan/cse-237d-embedded-system-design/), taught by [prof. Ryan Kastner](https://kastner.ucsd.edu/ryan/).
 
 ### Contributors
 
-- **Alice Johnson** (alice.johnson@example.com)
-- **Bob Smith** (bob.smith@example.com)
-- **Carol Martinez** (carol.martinez@example.com)
-- **David Brown** (david.brown@example.com)
+- **Emmanuel Anaya Gonzalez** (fanayagonzalez@ucsd.edu)
+- **Subash Katel** (skatel@ucsd.edu)
+- **Ashwin Rohit** (aalagiri@ucsd.edu)
+- **Stanisław Strzelecki** (sstrzelecki@ucsd.edu)
 
-We developed this project under supervision and mentoring of [TritonAI](website). Without their help, none of this would be possible.
+We developed this project under the supervision and mentoring of [TritonAI](https://tritonai.org/). Without their help, none of this would be possible.
 
 ## Project Overview
 
@@ -27,4 +27,4 @@ We believe in open collaboration and welcome contributions from the community. W
 ## Additional resources
 For more detailed information, including setup instructions and usage guidelines, please visit our [project wiki](https://github.com/your-repo/wiki).
 
-You can also visit our [project website](https://eanayag.com/uav-search/) to see our drone in actions performing the task.
+You can also visit our [project website](https://eanayag.com/uav-search/) to see our drone in action.
