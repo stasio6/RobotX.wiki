@@ -1,16 +1,16 @@
-## Pipeline Overhead View
+## Pipeline Overview
 
-The pipeline or `capture pipeline` to be precise is the main module of the search and report codebase. 
+The `capture pipeline` is the main module of the search and report codebase. 
 
-The goal is to periodically capture the environment, detect the targets, locate them in real GPS coordinates, and then finally report them to the base. 
+The goal is to periodically capture the readings from the onboard sensors, perform object detection to find the targets, estimate their real-world coordinates, and then finally report them to the ground station. 
 
 ### 1. Capturing Environment
 
-Our initial strategy was to take a live feed from the jetson usb camera and run a YOLOv8 model on the live feed. The Jetson Nano's compute limitations caused the data to be processed at about 5 seconds per frame (0.2 FPS). This abysmal performance forced us to reconsider and pivot. We swapped out the YOLOv8 model with a custom CV image matching algorithm for much better performance.
+The main sensor sources that we use are the onboard cameras and the sensor readings from the autopilot module, in particular the GPS, IMU and orientation information.
 
-To control the capture manually, we replaced the live feed with the function `cam/capture_image` to periodically capture a frame when required.
+In order to achieve low-latency, we keep maintain a separate thread for both the camera and the autopilot and save the latest reading to memory.
 
-When the frame is captured, we also keep track of the GPS coordinates of the drone and the pose of the drone using the IMU. We save this information for later use and the captured frame is then sent to the target detection section.
+We make sure that the camera and autopilot reading happen ideally at the same time for better accuracy. We save this information for later use and the captured frame is then sent to the target detection section.
 
 ### 2. Target Detection
 
