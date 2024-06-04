@@ -42,10 +42,11 @@ The firmware/software stack runs using the following frameworks:
 
 ## Links
 
-If you want to use our solution, please refer to the [Usage Guide](https://github.com/stasio6/RobotX/wiki/Usage-Guide) for help in running the code and managing the (hyper)parameters
+If you want to use our solution, please refer to the [Usage Guide](https://github.com/stasio6/RobotX/wiki/Usage-Guide) for help in running the code and managing the (hyper)parameters.
 
-If you want to adapt our solution, please refer to [Documentation](https://github.com/stasio6/RobotX/wiki/Documentation) for a deeper understanding of our code
+If you want to adapt our solution, please refer to [Documentation](https://github.com/stasio6/RobotX/wiki/Documentation) for a deeper understanding of our code.
 
+If you want to improve our solution, here is a [List of Improvements](https://github.com/stasio6/RobotX/wiki/Potential-Improvements) that we thought of, but did not have time to implement throughout the quarter.
 
 1)
 ![Cool image](https://lh3.googleusercontent.com/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM)
