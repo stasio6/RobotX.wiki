@@ -15,16 +15,8 @@ We developed this project under the supervision and mentoring of [**TritonAI**](
 
 ## Project Overview
 
-Welcome to the Project Title repository! This project aims to [brief description of the project goals and objectives]. We are focused on delivering high-quality solutions for [specific problem or area]. Our project utilizes [technologies/languages] and follows [methodologies/practices].
+Our project was aiming to solve one of the tasks of the [RobotX](https://robotx.org/) competition. Our focus was on localizing target objects in the real-world environment. Our solution involved building a prototype drone, which would fly around, take images of the area below it, detect the target objects and localize them.
 
-Our main features include:
-- Feature 1
-- Feature 2
-- Feature 3
+To learn more about the project and see our drone in action, visit our [project website](https://eanayag.com/uav-search/).
 
-We believe in open collaboration and welcome contributions from the community. Whether you're fixing a bug, adding a feature, or improving documentation, your help is greatly appreciated!
-
-## Additional resources
-For more detailed information, including setup instructions and usage guidelines, please visit our [project wiki](https://github.com/your-repo/wiki).
-
-You can also visit our [project website](https://eanayag.com/uav-search/) to see our drone in action.
+For more detailed information, including documentation, setup instructions and usage guidelines, please visit our [project wiki](https://github.com/your-repo/wiki).
