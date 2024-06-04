@@ -48,6 +48,6 @@ We then send this information to our aggregation module.
 We collect a lot of data points, but we still have to average them.
 
 Since not all the readings are correct (sometimes we detect or localize targets incorrectly), we have to remove the outliers.
-We use the RANSAC algorithm, assuming a reasonable error for our readings and removing anything above that (as all the false detections appear in random places, so get localized very far away).
+We use the RANSAC algorithm, assuming a reasonable error for our readings and removing anything above that (as since all the false detections appear in random places, they get localized very far away).
 
-After removing the outliers, we can average the results to get a very precise estimate of the real world location. We can then finally send it to the base.
+After removing the outliers, we can average the results to get a precise estimate of the real-world location. We can then finally send it to the base.
