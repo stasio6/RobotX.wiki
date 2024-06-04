@@ -1,3 +1,4 @@
+(as the project codebase becomes finalized, some parts of the documentation might still change)
 ## Code Documentation
 
 Since the main focus of our project was image processing, `/camera/` is considered the root of this project. 
