@@ -22,7 +22,7 @@ For every `interval` seconds, the `cb` function will be called. If the `cb` need
 
 - `main`
 
-  - If the module is evoked as a script, then the main function is called. We do not recommend starting this module as a script since it can interfere with some global interval states used in the main pipeline script. To know about the script arguments, the `--help` flag will report the available options with helpful hints.
+  - If the module is evoked as a script, then the main function is called. We do not recommend starting this module as a script (unless you want to test the camera or perform camera calibration), as it can interfere with some global interval states used in the main pipeline script. To know about the script arguments, the `--help` flag will report the available options with helpful hints.
 
 - `capture_image`
 
