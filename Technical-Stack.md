@@ -1,3 +1,9 @@
+Our UAV infrastructure is build as a standard S500 quadcopter form factor.
+
+Our software and firmware stack runs over three different compute platforms: the _low-level controller_, the _high-level controller_ and the _ground control station_.
+
+Below we provide details about how all of these work individually and how they communicate with each other.
+
 # Hardware
 ## Bill of Materials
 - [S500 Quadcopter frame](https://a.co/d/021XrRW)
@@ -23,7 +29,26 @@ The hardware assembly is mainly based on the following diagram
 <img src="https://docs.px4.io/main/assets/pixhawk_infographic2.B07zgBM6.jpg" alt="Pixhawk wiring diagram" width="700"/>
 
 # Software
-Our software and firmware stack runs essentially over three different platforms: the _low-level controller_, the _high-level controller_ and the _ground control station.
 
-The low-level controller is in charge of performing sensor fusio
+## Low-level controller
+The autopilot module is in charge of performing sensor fusion and run low-level algorithms to control the speed of each of the motors, and provides a higher level interface that allows an easy integration and manipulation of the drone by other systems.
+We use the [__Pixhawk 2.4.8__](https://ardupilot.org/copter/docs/common-pixhawk-overview.html) as our autopilot module, running the latest version of the [__Arducopter__](https://ardupilot.org/copter/docs/copter-introduction.html) firmware.
+
+## High-level controller
+Our companion computer runs the compute-intensive parts of our pipeline, in particular the object detection and localization algorithms as well as connection to the local network for result reporting and debugging. We decided to go with the [__Jetson Nano Developer Kit__](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) for this purpose, as it has support for hardware-accelerated image processing jobs thanks to it's CUDA cores, while still being power efficient enough to run off our Lipo battery. Unfortunately, at the time of writing the Nano has been deprecated by NVIDIA, so the latest version of Linux that we were able to run is 18.04.
+
+## Ground-control station
+The ground control station provides a number of abstraction and high level options to manipulate the UAV from a laptop, phone or tablet.
+Our main tool for GCS has been [QGroundControl](http://qgroundcontrol.com/), which provides a very intuititve interface and a lot of functionality in a convenient manner. 
+We also used it's flashing capabilities to update the version of our Pixhawk.
+
+Another option that we tried is [MAVProxy](https://ardupilot.org/mavproxy/docs/getting_started/index.html). 
+This CLI-based alternative is also quite powerful, but has a steeper learning curve.
+However, being terminal-first makes it an ideal tool when running on a headless system, as is the case of our Jetson when mounted on the drone.
+
+## Communication
+The three main compute systems communicate with one another using the [MAVLink](https://mavlink.io/) protocol, which has become the de-facto standard for communication with UAVs and other autonomous robotics systems.
+The Pixhawk-Jetson connection is established via a UART link which provides a low-latency channel for the real time communication required between the autopilot and the companion computer.
+On the other hand, the Pixhawk-GCS communication is handled via radio telemetry, which in turn has the advantage of allowing a very large range of operation, allowing several miles of separation between the UAV and the ground station in ideal conditions.
+
 
