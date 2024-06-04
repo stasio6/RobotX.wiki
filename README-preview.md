@@ -8,6 +8,8 @@ To learn more about the project and see our drone in action, check out our [proj
 
 For more detailed information, including documentation, setup instructions and usage guidelines, visit our [project wiki](https://github.com/your-repo/wiki).
 
+<img src="[drawing.jpg](https://lh3.googleusercontent.com/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM)" alt="Our prototype drone" width="200"/>
+
 ## General information
 
 This project was created for [CSE237D &#8722; Embedded Systems Project](https://kastner.ucsd.edu/ryan/cse-237d-embedded-system-design/), taught by prof. [Ryan Kastner](https://kastner.ucsd.edu/ryan/).
