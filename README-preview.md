@@ -2,7 +2,7 @@
 
 ## General information
 
-This project was created for [CSE237D &#151; Embedded Systems Project](https://kastner.ucsd.edu/ryan/cse-237d-embedded-system-design/), taught by prof. [Ryan Kastner](https://kastner.ucsd.edu/ryan/).
+This project was created for [CSE237D &#8722; Embedded Systems Project](https://kastner.ucsd.edu/ryan/cse-237d-embedded-system-design/), taught by prof. [Ryan Kastner](https://kastner.ucsd.edu/ryan/).
 
 ### Contributors
 
