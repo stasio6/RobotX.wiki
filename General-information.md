@@ -29,7 +29,8 @@ The main hardware components of our prototype are:
 4. Sensors (Arducam, GPS)
 5. RC and telemetry
 
-The software stack runs on Linux on the companion computer, using the following frameworks:
+The firmware/software stack runs using the following frameworks:
+- Ardupilot
 - OpenCV
 - PyMavlink
 - Scipy
