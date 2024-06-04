@@ -39,7 +39,7 @@ We use the [__Pixhawk 2.4.8__](https://ardupilot.org/copter/docs/common-pixhawk-
 ## High-level controller
 Our companion computer runs the compute-intensive parts of our pipeline, in particular the object detection and localization algorithms as well as connection to the local network for result reporting and debugging. We decided to go with the [__Jetson Nano Developer Kit__](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit) for this purpose, as it has support for hardware-accelerated image processing jobs thanks to it's CUDA cores, while still being power efficient enough to run off our Lipo battery. Unfortunately, at the time of writing the Nano has been deprecated by NVIDIA, so the latest version of Linux that we were able to run is 18.04.
 
-We write our pipeline mainly using Python3.8, and mainly modules such as OpenCV and Pymavlink. The bindings of both of these libraries in the Python programming language turned out to be incredibly useful and surprisingly performant in real world situations.
+We write our pipeline mainly using Python 3.8, and mainly modules such as OpenCV and Pymavlink. The bindings of both of these libraries in the Python programming language turned out to be incredibly useful and surprisingly performant in real world situations.
 We also use Tmux in order to run the Python pipelin without the risk of it crashing after and interrupted connection, and to implement different logics for starting the localization pipeline on boot of the Jetson.
 
 ## Ground-control station
