@@ -37,8 +37,17 @@ This data is then sent to the localization pipeline.
 
 ### 3. Target Localisation
 
-Using the drone pose from the IMU, the GPS coordinates of the images, the GPS coordinates of the boundary, and the image coordinates of the detected images, we're able to localize the actual GPS coordinates of the targets using 3D view reconstruction. We use the Perspective-n-Point algorithm to get the camera position relative to the target 3D position (since we know the target dimensions, we set the target in the origin of the 3D space). Then, knowing the real camera pose, we calculate the real 3D pose of the target (specifically, its center). We then send this information to our aggregation module.
+Using the drone pose from the IMU, the GPS coordinates of the images, the GPS coordinates of the boundary, and the image coordinates of the detected images, we're able to localize the actual GPS coordinates of the targets using 3D view reconstruction.
+
+We use the Perspective-n-Point algorithm to get the camera position relative to the target 3D position (since we know the target dimensions, we set the target in the origin of the 3D space). Then, knowing the real camera pose, we calculate the real 3D pose of the target (specifically, its center).
+
+We then send this information to our aggregation module.
 
 ### 4. Data Aggregation & Reporting
 
-We collect a bunch of data points, remove the outliers, and then finally send them to the base.
+We collect a lot of data points, but we still have to average them.
+
+Since not all the readings are correct (sometimes we detect or localize targets incorrectly), we have to remove the outliers.
+We use the RANSAC algorithm, assuming a reasonable error for our readings and removing anything above that (as all the false detections appear in random places, so get localized very far away).
+
+After removing the outliers, we can average the results to get a very precise estimate of the real world location. We can then finally send it to the base.
