@@ -40,6 +40,22 @@ The firmware/software stack runs using the following frameworks:
 
 ## Results
 
+### Time efficiency
+
+By preprocessing repeated algorithms and optimizing our image processing, we managed to achieve the performance of processing two images per second. This means that we can obtain 120 samples per minute, which provides enough data to complete the task with the desired precision.
+
+### Detection success rate
+
+While our object detection is pretty good, it still has around 20% \TODO: calculate precise number after final tests\ false negatives and around 20% \TODO: calculate precise number after final tests\ false positives. The false positives are not a problem, since all of them get filtered out by our outlier rejection (as they appear in random places of the image, often very deformed). False negatives are a missed opportunity, however, with the number of samples we are able to acquire, it is not a big worry for us (since most of those are due to sun glare or other random problems with image quality that are out of our control)
+
+### Precise corner localization success rate
+
+For detecting precise corners, our polygon detection algorithm yields a 100% success rate, increasing our performance significantly. The only drawback is that this algorithm requires calibration to the weather (how sunny it is) and background brightness, so it should be tested before deployment. An alternative algorithm based on optimal corner features is invariant to environment conditions but yields a way lower (70% \TODO: calculate precise number after final tests\) success rate, so it should be used only if big problems are encountered with the previous approach.
+
+### Measurement error
+
+Our measurement error is currently around 2m \TODO: calculate precise number after final tests\ and gets lower with more camera images analyzed (this is the result for 131 /TODO/ images). Taking into account that the GPS currently gives reading with a precision of 1m /TODO/, it is a very reasonable result that will be further improved with more precise sensors installed on the competition drone.
+
 ## Links
 
 If you want to use our solution, please refer to the [Usage Guide](https://github.com/stasio6/RobotX/wiki/Usage-Guide) for help in running the code and managing the (hyper)parameters.
