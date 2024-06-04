@@ -1,1 +1,1 @@
-Here we will list all improvement ideas we have for TritonAI to use
+Here we will list all improvement ideas we have for TritonAI to use. As our codebase is not finalized yet, this page will be completed later
