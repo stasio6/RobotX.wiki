@@ -1,6 +1,6 @@
 ## Pipeline Overview
 
-The `capture pipeline` is the main module of the search and report codebase. 
+The capture pipeline is the main module of the search and report codebase. 
 
 The goal is to periodically capture the readings from the onboard sensors, perform object detection to find the targets, estimate their real-world coordinates, and then finally report them to the ground station. 
 
