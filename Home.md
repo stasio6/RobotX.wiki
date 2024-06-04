@@ -1,9 +1,17 @@
-1) General info
-2) Motivation + abstract
-3) Technology stack
-4) General approach
-5) Results
-6) Technical notes -- links to other webpages
+## Motivation
+The cost of developing and deploying Unmanned Aerial Vehicles (UAVs) has decreased significantly over the past decade; "drones" have become a relatively inexpensive gadget for technology enthusiasts, and they have found a wide number of applications for content creation and recreational activities. One area where UAVs are still not usually prevalent, despite their low cost and versatility, is Search and Rescue (SAR) operations, which can be critical in saving lives during natural disasters, missing person cases, or other emergencies. SAR missions in mountainous or oceanic environments, where these efforts primarily take place, can be extremely challenging and dangerous for human personnel. UAVs should offer a safer and more efficient alternative for conducting aerial surveys, locating victims, and delivering essential supplies to remote or hazardous areas.
+
+Inspired by this, and alongside the Triton AI lab at UCSD, we were driven to develop a UAV that can successfully complete Task 9 of the RobotX Challenge student competition organized by RoboNation. In this Search and Report task, the contestant UAV is tasked with searching a designated area in an autonomous manner, with the objective of identifying and locating two (2) predetermined objects, and reporting their precise locations to ground control. 
+
+More specifically, the primary goal of our team for the Spring quarter was to build a prototype UAV that can survey a delimited area (either autonomously or controlled by a pilot), detect the target objects, perform sensor fusion and combine the readings to detect the precise positions of the targets. To achieve this, we assembled a prototype drone using off-the-shelf components, integrated it with a companion computer, implemented our algorithms on this unit and combined all the modules together to achieve good results. Throughout the quarter, we successfully deployed a working prototype, and tested our algorithms (finding some weaknesses which we were able to improve), ending up with a solid solution that can be adapted by the TritonAI team for their competition drone.
+
+## General approach
+
+## Technology stack
+## Results
+## Links
+If you want to use our solution, please refer to the [Usage Guide](https://github.com/stasio6/RobotX/wiki/Usage-Guide) for help in running the code and managing the (hyper)parameters
+If you want to adapt our solution, please refer to [Documentation](https://github.com/stasio6/RobotX/wiki/Documentation) for a deeper understanding of our code
 
 
 1)
