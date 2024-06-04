@@ -9,7 +9,7 @@ To learn more about the project and see our drone in action, check out our [proj
 For more detailed information, including documentation, setup instructions and usage guidelines, visit our [project wiki](https://github.com/your-repo/wiki).
 
 <p align="center">
-<img src="https://lh3.googleusercontent.com/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM" width="500"/>
+<img src="https://lh3.googleusercontent.com/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM" width="500"/><br>
 <em>Our prototype drone</em>
 </p>
 
