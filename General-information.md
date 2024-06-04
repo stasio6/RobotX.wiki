@@ -20,6 +20,21 @@ More details can be found in the [Approach](https://github.com/stasio6/RobotX/wi
 
 
 ## Technology stack
+Our team developed our prototype from the ground up, both on the hardware and software fronts, using a range of widely available components and tools.
+
+The main hardware components of our prototype are:
+1. UAV frame (S500)
+2. Low-level controller (Pixhawk)
+3. High-level controller (Jetson Nano)
+4. Sensors (Arducam, GPS)
+5. RC and telemetry
+The software stack runs on Linux on the companion computer, using the following frameworks
+- OpenCV
+- PyMavlink
+- Scipy
+- Tmux
+- QGroundControl / Mavproxy
+
 
 ## Results
 
