@@ -1,7 +1,3 @@
-# RobotX Search and Report Pipeline Documentation
-
-This document will explain the overarching functionality of the code and also explain the individual modules in the code and their functionality.
-
 ## Pipeline Overhead View
 
 The pipeline or `capture pipeline` to be precise is the main module of the search and report codebase. 
