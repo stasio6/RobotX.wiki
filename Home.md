@@ -1,7 +1,7 @@
 1)
 Abstract
 Cool image here:
-![Cool image](https://drive.google.com/file/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM/view?usp=drive_link)
+![Cool image](https://lh3.googleusercontent.com/d/1FWgt4oWt6HiuqTBCGszvz_uiNCBCvyRM)
 
 2)
 About the project
