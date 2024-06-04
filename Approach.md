@@ -10,7 +10,7 @@ The goal is to periodically capture the environment, detect the targets, locate 
 
 ### 1. Capturing Environment
 
-Our initial strategy was to take a live feed from the jetson usb camera and run a YOLOv8 model on the live feed. The Jetson Nano's compute limitations caused the data to be processed at about 5 seconds per frame (0.2 FPS). This abysmal perfomance forced us to reconsider and pivot. We swapped out the YOLOv8 model with a custom CV image matching algorithm for much better performance.
+Our initial strategy was to take a live feed from the jetson usb camera and run a YOLOv8 model on the live feed. The Jetson Nano's compute limitations caused the data to be processed at about 5 seconds per frame (0.2 FPS). This abysmal performance forced us to reconsider and pivot. We swapped out the YOLOv8 model with a custom CV image matching algorithm for much better performance.
 
 To control the capture manually, we replaced the live feed with the function `cam/capture_image` to periodically capture a frame when required.
 
@@ -18,24 +18,26 @@ When the frame is captured, we also keep track of the GPS coordinates of the dro
 
 ### 2. Target Detection
 
-When our pipeline starts, we first load in the target reference images for target detection. This allows us to load them once and keep them in memory which gives us a massive performance boost.
+When our pipeline starts, we first load the target reference images for target detection. This allows us to load them once and keep them in memory which gives us a massive performance boost.
 
 Our target detection CV algorithm is an image matching algorithm, broken down into two steps:
 
 a) **Feature Extraction** <br>
 b) **Feature Matching**
 
-For feature extraction, we use the SIFT algorithm. We tested SURF, SIFT, and ORB algorithms. We found out that SIFT offers a nice balance of ease of use, speed, and transformational invariance. 
+For feature extraction, we use the SIFT algorithm. We tested SURF, SIFT, and ORB algorithms. We found out that SIFT offers a nice balance of ease of use, speed, and transformational invariance. For improved efficiency, we extract features only once per reference image and per camera image, since it's a computationally expensive operation. We then reuse those features for every reference-camera image pair.
 
-For feature matching, we use a custom matching algorithm. We initially used a KNN but discovered that it was too slow, it forced us to pivot to a custom algorithm.
+For feature matching, we use KNN, making sure that the best match is significantly better than the second-best match. This helps us remove false positives, which were a big source of confusing the two (pretty similar) reference images with each other. Our previous method was based on a different matching algorithm which we had to abandon specifically for this reason.
 
 Once the features were extracted and the objects were detected, the target detector would return the image coordinates of the detected targets' corners. 
 
-This data is then sent to the localisation pipeline.
+TODO: Refining the corners
+
+This data is then sent to the localization pipeline.
 
 ### 3. Target Localisation
 
-Using the drone pose from the IMU, the GPS coordinates of the images, the GPS coordinates of the boundary, and the image coordinates of the detected images, we're able to localise the actual GPS coordinates of the targets using 3D view reconstruction. We then aggregate the data for final transmission.
+Using the drone pose from the IMU, the GPS coordinates of the images, the GPS coordinates of the boundary, and the image coordinates of the detected images, we're able to localize the actual GPS coordinates of the targets using 3D view reconstruction. We use the Perspective-n-Point algorithm to get the camera position relative to the target 3D position (since we know the target dimensions, we set the target in the origin of the 3D space). Then, knowing the real camera pose, we calculate the real 3D pose of the target (specifically, its center). We then send this information to our aggregation module.
 
 ### 4. Data Aggregation & Reporting
 
