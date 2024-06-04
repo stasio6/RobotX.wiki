@@ -1,6 +1,6 @@
 Our UAV infrastructure is build as a standard S500 quadcopter form factor.
 
-Our software and firmware stack runs over three different compute platforms: the _low-level controller_, the _high-level controller_ and the _ground control station_.
+Our software and firmware stack runs over three different hardware compute platforms: the _low-level controller_, the _high-level controller_ and the _ground control station_.
 
 Below we provide details about how all of these work individually and how they communicate with each other.
 
