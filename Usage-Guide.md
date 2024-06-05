@@ -32,15 +32,15 @@ There are other constants across our project that cannot be controlled through t
 
 | Name | Description | Type | Current value | File |
 |----------|-------------|------|---------|---------------|
-| `AGGREGATOR_RANSAC_TOLERANCE` | The RANSAC tolerance in meters | Int | 15 | aggregator.py |
+| `AGGREGATOR_RANSAC_TOLERANCE` | The RANSAC tolerance in meters | Int | 15 (meters) | aggregator.py |
 | `MSG_FREQ_HZ` | Frequency of GPS update messages | Int | 20 | autopilot.py |
-| `TARGET_IMAGES_SIZES` | Tuple containing target images resize before processing | Tuple(Int, Int) | (800, 800) | cv_utilities.py |
+| `TARGET_IMAGES_SIZES` | Tuple containing target images resize before processing | Tuple(Int, Int) (pixels) | (800, 800) | cv_utilities.py |
 | `CV_NUMBER_CORNERS_DETECTED` | Number of corner detected by optimal corners | Int | 1000 | cv_utilities.py |
 | `CV_CORNERS_QUALITY_LEVEL` | How large quality we require from optimal corners | Double | 0.01 | cv_utilities.py |
 | `CV_CORNERS_MIN_DISTANCE` | How close do corners can be in optimal corners detection | Int (pixels) | 30 | cv_utilities.py |
 | `CV_CORNERS_MATCHING_MAX_DISTANCE` | How far can the corners be to match in corner matching | Int (pixels) | 30 | cv_utilities.py |
 | `CV_POLYGON_BW_THRESHOLD` | Brightness threshold for polygon detection | Int (out of 255) | 235 | cv_utilities.py |
 | `CV_MIN_POLYGON_DETECTED` | Min dimensions of polygon detected | Int | 30 | cv_utilities.py |
-| `--clean` | Clean the previous captured data | Boolean (Positional) | `FALSE` | (positional) |
-| `--picture-only` | Only capture the pictures (no target detection/localisation) | Boolean (Positional) | `FALSE` | (positional) |
-| `--test-mode` | Process pre-captured image data | Boolean (Positional) | `FALSE` | (positional) |
+| `DEFAULT_OBJECT_SIZE` | Target object dimension (assuming its square) | Int (centimeters) | 150 | localization.py |
+| `CV_GOOD_MATCHES_NEEDED` | How many good matched are needed to detect a target | Int | 20 | object_detection.py |
+| `CV_CORNER_MATCH_UNIQUENESS` | How much better a match has to be from a second best match to treat it as unique | Double (<1) | 0.80 | object_detection.py |
