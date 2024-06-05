@@ -44,3 +44,7 @@ There are other constants across our project that cannot be controlled through t
 | `DEFAULT_OBJECT_SIZE` | Target object dimension (assuming its square) | Int (centimeters) | 150 | localization.py |
 | `CV_GOOD_MATCHES_NEEDED` | How many good matched are needed to detect a target | Int | 20 | object_detection.py |
 | `CV_CORNER_MATCH_UNIQUENESS` | How much better a match has to be from a second best match to treat it as unique | Double (<1) | 0.80 | object_detection.py |
+| `CV_USE_DENOISING` | Should we use denoising before image processing | Boolean | False | object_detection.py |
+| `CV_CORNER_MATCH_UNIQUENESS` | How much better a match has to be from a second best match to treat it as unique | Double (<1) | 0.80 | object_detection.py |
+| `CV_USE_OPTIMAL_CORNERS` | Should we use optimal corners for corner detection | Boolean | True | object_detection.py |
+| `CV_USE_POLYGON_CORNERS` | Should we use polygon detection for corner detection | Boolean | True | object_detection.py |
