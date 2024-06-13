@@ -23,7 +23,7 @@ b) **Feature Matching**
 
 For feature extraction, we use the SIFT algorithm. We tested SURF, SIFT, and ORB algorithms. We found out that SIFT offers a nice balance of ease of use, speed, and transformational invariance. For improved efficiency, we extract features only once per reference image and per camera image, since it's a computationally expensive operation. We then reuse those features for every reference-camera image pair.
 
-For feature matching, we use KNN, making sure that the best match is significantly better than the second-best match. This helps us remove false positives, which were a big source of confusion the two (pretty similar) reference images with each other. Our previous method was based on a different matching algorithm which we had to abandon specifically for this reason.
+For feature matching, we use KNN, making sure that the best match is significantly better than the second-best match. This helps us remove false positives, which were a big source of confusion between the two (pretty similar) reference images. Our previous method was based on a different matching algorithm which we had to abandon specifically for this reason.
 
 Once the features were extracted and the objects were detected, the target detector would return the image coordinates of the detected targets' corners. 
 
