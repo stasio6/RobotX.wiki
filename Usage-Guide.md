@@ -33,6 +33,7 @@ There are other constants across our project that cannot be controlled through t
 | Name | Description | Type | Current value | File |
 |----------|-------------|------|---------|---------------|
 | `AGGREGATOR_RANSAC_TOLERANCE` | The RANSAC tolerance in meters | Int | 15 (meters) | aggregator.py |
+| `AGGREGATOR_USE_MSAC` | Whether we should use MSAC instead of RANSAC | Boolean | True | aggregator.py |
 | `MSG_FREQ_HZ` | Frequency of GPS update messages | Int | 20 | autopilot.py |
 | `TARGET_IMAGES_SIZES` | Tuple containing target images resize before processing | Tuple(Int, Int) (pixels) | (800, 800) | cv_utilities.py |
 | `CV_NUMBER_CORNERS_DETECTED` | Number of corner detected by optimal corners | Int | 1000 | cv_utilities.py |
