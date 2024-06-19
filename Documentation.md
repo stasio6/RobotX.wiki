@@ -103,9 +103,6 @@ These are some useful helper functions that are used by other components.
     - `name` name of the target
     - `descriptors` descriptors of the target
     - `image_shape` the shape of the image
-    - `gps` GPS data from pixhawk
-    - `imu` IMU data from pixhawk
-    - `att` attitude data from pixhawk
   
   - Only the `image` field will be used for the purposes of target detection in this function. This iterates through all the preloaded reference target images (to save computation time, we just pass their descriptors) and then tries to find them in the just captured frame. It then composites the results and returns a list of objects containing `name` of the target, `corners` the list of corners of the detected match, and `found` indicating whether the target was found in the image.
 
