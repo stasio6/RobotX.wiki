@@ -120,7 +120,7 @@ These are some useful helper functions that are used by other components.
 
   - Uses the camera metadata to perform 3D view reconstruction to get real coordinates of the found targets. Adds a field `real_world_pos` to the `detectedObjects` parameter and then returns it.
 
-- get_img_center(corners: List[Tuple[Double, Double]], lat: Double, lon: Double, alt: Double, cam_R: np.array(3,3), object_side=DEFAULT_OBJECT_SIZE: Int):
+- `get_img_center(corners: List[Tuple[Double, Double]], lat: Double, lon: Double, alt: Double, cam_R: np.array(3,3), object_side=DEFAULT_OBJECT_SIZE: Int)`
 
   - Calculates the real-world coordinates of the target given its corners, drone's latitude, longitude and altitude, as well as its pose matrix (`cam_R`) and target's dimensions (`object_side x object_side`).
 
