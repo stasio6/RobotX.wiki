@@ -132,7 +132,7 @@ These are some useful helper functions that are used by other components.
 
 `calibrate_camera.py`
 
-- Used to calibrate drone's camera and save the calibration results so the capture pipeline can use them. First a lot of calibration images should be taken and saved. Then the main function should be run, passing in as parameters the chessboard specification and the folder of the saved images. Command line arguments and use should be self-explanatory. The file to which the calibration matrices are saved should not be changes, or the change should be reflected in the calls of `load_coefficients`
+Used to calibrate drone's camera and save the calibration results so the capture pipeline can use them. First a lot of calibration images should be taken and saved. Then the main function should be run, passing in as parameters the chessboard specification and the folder of the saved images. Command line arguments and use should be self-explanatory. The file to which the calibration matrices are saved should not be changes, or the change should be reflected in the calls of `load_coefficients`
 
 - `load_coefficients(path=DEFAULT_CAMERA_CALIBRATION_MATRIX_PATH: String)`
 
