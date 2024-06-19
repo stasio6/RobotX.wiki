@@ -36,31 +36,31 @@ For every `interval` seconds, the `cb` function will be called. If the `cb` need
 
 `cv_utilities.py`
 
-These are some useful functions that can be used independently of the pipeline with minor adjustments. This goes into a bit more of a technical detail given its utility.
+These are some useful helper functions that are used by other components.
 
 - `load_target_image(path: String)`
-  - Loads a target image from the specified file path. It reads the image in grayscale format using OpenCV's `cv2.imread` function with the `cv2.IMREAD_GRAYSCALE` flag. If `TARGET_IMAGE_SIZES` is not `None`, it resizes the image to the specified dimensions. Finally, it returns the loaded target image.
+  - Loads a target image from the specified file path. It reads the image in grayscale format and, if `TARGET_IMAGE_SIZES` is not `None`, it resizes the image to the specified dimensions. Finally, it returns the loaded target image.
 
 - `load_camera_image(path: String, useColor: Boolean = False)`
-  - Loads a camera image from the specified file path. If `useColor` is `True`, it reads the image in color format using OpenCV's `cv2.imread` function with the `cv2.IMREAD_COLOR` flag. If `useColor` is `False` (default), it reads the image in grayscale format using the `cv2.IMREAD_GRAYSCALE` flag. It returns the loaded camera image.
+  - Loads a camera image from the specified file path (either color or grayscale) and returns it.
 
 - `normalize_corners(corners: List)`
-  - Normalizes the corners by extracting the first element of each corner if it is a list or a NumPy array. It returns the normalized corners as a list.
+  - Some functions return corners with a shape of (n,1,2) (so each corner is wrapped in a 1-element list). This function normalizes the corner list to a shape of (n,2) (or leaves it unchanged if it's already in the correct shape).
 
 - `prepare_target_images(target_images: List, calculate_key_descriptors: Function)`
-  - Prepares the target images for localization and object detection. If `TARGET_IMAGES_LOAD_FROM_FILE` is `True`, it loads each target image from the specified file path using `load_target_image`, calculates its key descriptors using the provided `calculate_key_descriptors` function, and stores the descriptors and image shape in the corresponding target image dictionary. If `TARGET_IMAGES_LOAD_FROM_FILE` is `False`, it loads the target images from a pickle file specified by `TARGET_IMAGES_PICKLE_PATH`. It returns the prepared target images.
+  - Prepares the target images for localization and object detection. If `TARGET_IMAGES_LOAD_FROM_FILE` is `True`, it loads each target image from the specified file path using `load_target_image`, calculates its key descriptors using the provided `calculate_key_descriptors` function, and stores the descriptors and image shape in the corresponding target image dictionary. If `TARGET_IMAGES_LOAD_FROM_FILE` is `False`, it loads the target images from a pickle file specified by `TARGET_IMAGES_PICKLE_PATH` (this is mainly to save time and is not yet implemented). It returns the prepared target images.
 
-- `detect_optimal_corners(img: Image, camera_image_path: String = None)`
-  - Detects optimal corners in the input image using OpenCV's `cv2.goodFeaturesToTrack` function. It converts the image to grayscale using `cv2.cvtColor` with the `cv2.COLOR_BGR2GRAY` flag, detects corners using `cv2.goodFeaturesToTrack` with the specified parameters `CV_NUMBER_CORNERS_DETECTED`, `CV_CORNERS_QUALITY_LEVEL`, and `CV_CORNERS_MIN_DISTANCE`, refines the detected corners to subpixel accuracy using `corners_to_subpix2`, and returns the normalized corners using `normalize_corners`.
+- `detect_optimal_corners(img: Image)`
+  - Detects optimal corners in the input image using OpenCV's `cv2.goodFeaturesToTrack` function. It converts the image to grayscale, detects corners using `cv2.goodFeaturesToTrack` with the specified hyperparameters and refines the detected corners to subpixel accuracy using `corners_to_subpix2`.
 
 - `corners_to_subpix2(img: Image, corners: List)`
-  - Refines the corners to subpixel accuracy using OpenCV's `cv2.cornerSubPix` function. It sets the termination criteria using `cv2.TERM_CRITERIA_EPS` and `cv2.TERM_CRITERIA_MAX_ITER` and returns the refined corners.
+  - Refines the corners to subpixel accuracy using OpenCV's `cv2.cornerSubPix` function.
 
 - `get_closest_corners(targets: List, corners: List, max_dist: Float = CV_CORNERS_MATCHING_MAX_DISTANCE)`
   - Finds the closest corners to the target points. It iterates over each target point and finds the closest corner within the specified maximum distance `max_dist`. It returns a list of the closest corners corresponding to each target point.
 
 - `detect_polygon_corners(img: Image)`
-  - Detects polygon corners in the input image using OpenCV's contour detection. It converts the image to grayscale using `cv2.cvtColor` with the `cv2.COLOR_BGR2GRAY` flag, applies binary thresholding using `cv2.threshold` with the specified `CV_POLYGON_BW_THRESHOLD`, finds contours in the thresholded image using `cv2.findContours`, filters contours based on the number of points and approximates polygons using `cv2.approxPolyDP`, and if a contour has 4 points and its bounding rectangle dimensions exceed `CV_MIN_POLYGON_DETECTED`, considers it a valid polygon and adds its corners to the result. Finally, it returns the detected polygon corners.
+  - Detects polygon corners in the input image using OpenCV's contour detection. It converts the image to grayscale, applies binary thresholding using `cv2.threshold` with the specified `CV_POLYGON_BW_THRESHOLD`, finds contours in the thresholded image using `cv2.findContours`, filters contours based on the number of points and approximates polygons using `cv2.approxPolyDP` (with `CV_CURVE_DETECTION_ERROR` as a modifier to approximation precision), and if a contour has 4 points and its bounding rectangle dimensions exceed `CV_MIN_POLYGON_DETECTED`, considers it a valid polygon and adds its corners to the result. Finally, it returns the detected polygon corners.
 
 `capture_pipeline.py`
 
