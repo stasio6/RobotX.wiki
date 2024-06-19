@@ -90,15 +90,32 @@ These are some useful helper functions that are used by other components.
 
 - `detect_all_targets(image_data: Dictionary, target_objs: List[Dictionary])`
 
-  - The **image data** should contain the following fields:
+  - The **image_data** should contain the following fields:
 
     - `image` cv2 Image Object
     - `path` String path where image is stored
     - `gps` GPS data from pixhawk
     - `imu` IMU data from pixhawk
     - `att` attitude data from pixhawk
+
+  - The **target_objs** should contain the following fields:
+
+    - `name` name of the target
+    - `descriptors` descriptors of the target
+    - `image_shape` the shape of the image
+    - `gps` GPS data from pixhawk
+    - `imu` IMU data from pixhawk
+    - `att` attitude data from pixhawk
   
-  - Only the `image` field will be used for the purposes of target detection in this function. This iterates through all the preloaded reference target images and then tries to find them in the just captured frame. It then composites the results and returns a list of objects containing `name` of the target, `corners` the list of corners where the match was detected, and `found` indicating whether the target was found in the image.
+  - Only the `image` field will be used for the purposes of target detection in this function. This iterates through all the preloaded reference target images (to save computation time, we just pass their descriptors) and then tries to find them in the just captured frame. It then composites the results and returns a list of objects containing `name` of the target, `corners` the list of corners of the detected match, and `found` indicating whether the target was found in the image.
+
+- `calculate_key_descriptors(image: Image)`
+
+  - Calculated the descriptors of the image using the SIFT algorithm
+
+- `detect_object_sift(target_image_kd: Tuple[List[cv::KeyPoint], List[cv::Descriptor]], camera_image_kd: Tuple[List[cv::KeyPoint], List[cv::Descriptor]], target_image_shape: Tuple[Int, Int])`
+
+  - Detects if the target image (given by it's keypoints and descriptors) appears in the camera image (given in the same way). Needs target image shape to work. Performs a KNN match and only takes unique enough matches (i.e. when first match is `1/CV_CORNER_MATCH_UNIQUENESS` times better than second match. If more than `CV_GOOD_MATCHES_NEEDED` founds, assumes target image was found in the camera image. Returns a tuple of whether the target image was found, and the persumed corned of the target image in the camera image (or empty array is target image was not found).
 
 `localization.py`
 
